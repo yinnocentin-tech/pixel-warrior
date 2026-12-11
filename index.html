@@ -1,0 +1,535 @@
+<div id="game">
+
+  <!-- =====================================================
+       TOP HUD
+  ====================================================== -->
+
+  <header id="topHUD">
+
+    <div class="game-logo">
+      <div class="logo-title">PIXEL KNIGHT</div>
+      <div class="logo-sub">REALMS OF DARKNESS</div>
+    </div>
+
+    <div id="realmTitle">
+      LEVEL 1 · ANCIENT FOREST
+    </div>
+
+    <button id="pauseBtn">II</button>
+
+  </header>
+
+  <section id="statsHUD">
+
+    <div class="hud-panel hp-panel">
+
+      <span class="hud-label">
+        PLAYER HP
+      </span>
+
+      <div class="hp-shell">
+        <div id="hpFill"></div>
+      </div>
+
+      <span id="hpNumber">
+        100 / 100
+      </span>
+
+    </div>
+
+    <div class="hud-panel weapons">
+
+      <div
+        class="weapon-slot selected"
+        data-weapon="sword"
+      >
+        <span class="key">1</span>
+        ⚔ SWORD
+      </div>
+
+      <div
+        class="weapon-slot"
+        data-weapon="bow"
+      >
+        <span class="key">2</span>
+        🏹 BOW
+      </div>
+
+      <div
+        class="weapon-slot"
+        data-weapon="shield"
+      >
+        <span class="key">3</span>
+        🛡 SHIELD
+      </div>
+
+    </div>
+
+    <div class="hud-panel mini-stats">
+
+      <span>
+        ☠ KILLS:
+        <strong id="killsText">0</strong>
+      </span>
+
+      <span>
+        🏁 CHECKPOINT:
+        <strong id="checkpointText">START</strong>
+      </span>
+
+    </div>
+
+  </section>
+
+  <!-- =====================================================
+       GAME
+  ====================================================== -->
+
+  <main id="canvasContainer">
+
+    <canvas
+      id="canvas"
+      width="960"
+      height="540"
+    ></canvas>
+
+    <div id="crosshair">+</div>
+
+    <div id="announcement"></div>
+
+    <!-- Boss health -->
+
+    <div id="bossHUD">
+
+      <div id="bossName">
+        FOREST GUARDIAN
+      </div>
+
+      <div class="boss-shell">
+        <div id="bossFill"></div>
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         MAIN MENU
+    ==================================================== -->
+
+    <div
+      id="mainMenu"
+      class="overlay active"
+    >
+
+      <div class="menu-card">
+
+        <div class="big-sword">
+          ⚔
+        </div>
+
+        <h1>
+          PIXEL KNIGHT
+        </h1>
+
+        <h2>
+          REALMS OF DARKNESS
+        </h2>
+
+        <p>
+          Fight across ten corrupted worlds,
+          defeat the dark armies and unlock
+          legendary armor.
+        </p>
+
+        <button id="playBtn">
+          ▶ PLAY
+        </button>
+
+        <button id="levelsBtn">
+          🗺 LEVEL SELECT
+        </button>
+
+        <button id="garageBtn">
+          ⚒ ARMOR GARAGE
+        </button>
+
+        <button id="controlsBtn">
+          ⌨ CONTROLS
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         LEVEL SELECT
+    ==================================================== -->
+
+    <div
+      id="levelMenu"
+      class="overlay"
+    >
+
+      <div class="menu-card large-card">
+
+        <h2>
+          SELECT REALM
+        </h2>
+
+        <div id="levelButtons"></div>
+
+        <button class="backBtn">
+          BACK
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         GARAGE
+    ==================================================== -->
+
+    <div
+      id="garageMenu"
+      class="overlay"
+    >
+
+      <div class="menu-card garage-card">
+
+        <h2>
+          ARMOR GARAGE
+        </h2>
+
+        <p class="garage-info">
+          Complete realms to unlock legendary armor.
+        </p>
+
+        <div id="armorGrid">
+
+          <div
+            class="armor-card"
+            data-skin="original"
+          >
+
+            <canvas
+              class="skin-preview"
+              width="160"
+              height="150"
+            ></canvas>
+
+            <h3>
+              ORIGINAL KNIGHT
+            </h3>
+
+            <p>
+              Classic royal steel armor.
+            </p>
+
+            <span class="unlock">
+              UNLOCKED
+            </span>
+
+            <button
+              class="equipArmor"
+              data-skin="original"
+            >
+              EQUIP
+            </button>
+
+          </div>
+
+
+          <div
+            class="armor-card"
+            data-skin="magma"
+          >
+
+            <canvas
+              class="skin-preview"
+              width="160"
+              height="150"
+            ></canvas>
+
+            <h3>
+              MAGMA KNIGHT
+            </h3>
+
+            <p>
+              Black volcanic armor with glowing lava cracks.
+            </p>
+
+            <span class="unlock">
+              COMPLETE LEVEL 3
+            </span>
+
+            <button
+              class="equipArmor"
+              data-skin="magma"
+            >
+              EQUIP
+            </button>
+
+          </div>
+
+
+          <div
+            class="armor-card"
+            data-skin="ice"
+          >
+
+            <canvas
+              class="skin-preview"
+              width="160"
+              height="150"
+            ></canvas>
+
+            <h3>
+              FROST KNIGHT
+            </h3>
+
+            <p>
+              Crystal armor forged in the Frozen Kingdom.
+            </p>
+
+            <span class="unlock">
+              COMPLETE LEVEL 5
+            </span>
+
+            <button
+              class="equipArmor"
+              data-skin="ice"
+            >
+              EQUIP
+            </button>
+
+          </div>
+
+
+          <div
+            class="armor-card"
+            data-skin="void"
+          >
+
+            <canvas
+              class="skin-preview"
+              width="160"
+              height="150"
+            ></canvas>
+
+            <h3>
+              VOID RIDER
+            </h3>
+
+            <p>
+              Purple corrupted armor with a horned Void Horse.
+            </p>
+
+            <span class="unlock">
+              COMPLETE LEVEL 10
+            </span>
+
+            <button
+              class="equipArmor"
+              data-skin="void"
+            >
+              EQUIP
+            </button>
+
+          </div>
+
+        </div>
+
+        <div id="equippedText">
+          EQUIPPED: ORIGINAL KNIGHT
+        </div>
+
+        <button class="backBtn">
+          BACK
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         CONTROLS
+    ==================================================== -->
+
+    <div
+      id="controlsMenu"
+      class="overlay"
+    >
+
+      <div class="menu-card">
+
+        <h2>
+          CONTROLS
+        </h2>
+
+        <div class="control-list">
+
+          <div>
+            <kbd>A</kbd>
+            MOVE LEFT
+          </div>
+
+          <div>
+            <kbd>D</kbd>
+            MOVE RIGHT
+          </div>
+
+          <div>
+            <kbd>SPACE</kbd>
+            JUMP
+          </div>
+
+          <div>
+            <kbd>1</kbd>
+            SWORD
+          </div>
+
+          <div>
+            <kbd>2</kbd>
+            BOW
+          </div>
+
+          <div>
+            <kbd>3</kbd>
+            SHIELD
+          </div>
+
+          <div>
+            <kbd>MOUSE</kbd>
+            ATTACK / BLOCK
+          </div>
+
+        </div>
+
+        <button class="backBtn">
+          BACK
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         DEATH
+    ==================================================== -->
+
+    <div
+      id="deathMenu"
+      class="overlay"
+    >
+
+      <div class="menu-card">
+
+        <h1 class="danger-text">
+          YOU HAVE FALLEN
+        </h1>
+
+        <button id="respawnBtn">
+          RESPAWN
+        </button>
+
+        <button id="deathMenuBtn">
+          MAIN MENU
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         LEVEL COMPLETE
+    ==================================================== -->
+
+    <div
+      id="completeMenu"
+      class="overlay"
+    >
+
+      <div class="menu-card">
+
+        <h1>
+          REALM CLEARED!
+        </h1>
+
+        <div id="completeStats"></div>
+
+        <button id="nextBtn">
+          NEXT LEVEL
+        </button>
+
+        <button id="completeGarageBtn">
+          ARMOR GARAGE
+        </button>
+
+        <button id="completeMenuBtn">
+          MAIN MENU
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         FINAL VICTORY
+    ==================================================== -->
+
+    <div
+      id="victoryMenu"
+      class="overlay"
+    >
+
+      <div class="menu-card">
+
+        <div class="big-sword">
+          👑
+        </div>
+
+        <h1>
+          THE VOID KING HAS FALLEN
+        </h1>
+
+        <h2>
+          THE TEN REALMS ARE FREE
+        </h2>
+
+        <p>
+          VOID RIDER ARMOR UNLOCKED!
+        </p>
+
+        <button id="victoryGarageBtn">
+          VIEW VOID ARMOR
+        </button>
+
+        <button id="victoryMenuBtn">
+          MAIN MENU
+        </button>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer id="bottomControls">
+
+    <span>A D — MOVE</span>
+    <span>SPACE — JUMP</span>
+    <span>1 — SWORD</span>
+    <span>2 — BOW</span>
+    <span>3 — SHIELD</span>
+    <span>CLICK — USE</span>
+
+  </footer>
+
+</div>
