@@ -1,2 +1,3 @@
 # pixel-warrior
 fight through ten levels of the pixel world to esape the demon realm beat every boss in the game. get new skins and more. new levels and skins coming soon....
+you can play my game following this link - https://codepen.io/Yulian-Innocentin/pen/OPpzaRZ
